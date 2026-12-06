@@ -288,11 +288,13 @@ def report(scan_id: str, user: User = Depends(current_user), db: Session = Depen
     for i in range(0,len(text),105):
         pdf.drawString(48,y,text[i:i+105]); y-=14
         if y<55: pdf.showPage(); y=height-55
-    pdf.save(); buffer.seek(0)
-return StreamingResponse(
+    pdf.save(); 
+    buffer.seek(0)
+    
+    return StreamingResponse(
     buffer, 
     media_type="application/pdf",
-headers={"Content-Disposition": 'attachment; filename="cybershield-report.pdf"'}
+    headers={"Content-Disposition": 'attachment; filename="cybershield-report.pdf"'}
 )
     
 app.mount(
