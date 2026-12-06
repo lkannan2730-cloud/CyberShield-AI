@@ -293,6 +293,7 @@ return StreamingResponse(
     buffer, 
     media_type="application/pdf",
 headers={"Content-Disposition": 'attachment; filename="cybershield-report.pdf"'}
+)
     
 app.mount(
     "/", 
