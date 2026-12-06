@@ -292,8 +292,7 @@ def report(scan_id: str, user: User = Depends(current_user), db: Session = Depen
 return StreamingResponse(
     buffer, 
     media_type="application/pdf",
-        headers={"Content-Disposition":f'attachment; 
-        filename="cybershield-report-{scan_id}.pdf"'})
+headers={"Content-Disposition": 'attachment; filename="cybershield-report.pdf"'}
     
 app.mount(
     "/", 
