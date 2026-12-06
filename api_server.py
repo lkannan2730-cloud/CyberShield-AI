@@ -291,4 +291,4 @@ def report(scan_id: str, user: User = Depends(current_user), db: Session = Depen
     pdf.save(); buffer.seek(0)
     return StreamingResponse(buffer, media_type="application/pdf",
         headers={"Content-Disposition":f'attachment; filename="cybershield-report-{scan_id}.pdf"'})
-# app.mount("/", StaticFiles(directory="static", html=True), name="static")
+ app.mount("/", StaticFiles(directory="static", html=True), name="static")
